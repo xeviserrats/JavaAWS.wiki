@@ -20,6 +20,8 @@ RUN  curl https://s3-eu-west-1.amazonaws.com/com.testaws.public/SprintBootRest/S
 CMD ["java","-jar","SpringBootRest-0.0.2-SNAPSHOT.war","--server.port=80"]
 ```
 
+Create the Docker image:
+
 ```sh
 docker build -t springbootrest .
 '''
