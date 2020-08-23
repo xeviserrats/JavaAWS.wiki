@@ -80,3 +80,42 @@ aws ec2 create-security-group --group-name DockerComposeSG --description "Securi
 aws ec2 authorize-security-group-ingress --group-id sg-07fccdd7c2999a4b8 --protocol tcp --port 80 --cidr 0.0.0.0/0 --region eu-west-1
 ```
 
+To use Docker Compose, two files are needed:
+
+_docker-compose.yml_
+
+```yml
+version: '3'
+services:
+  web:
+    image: 267737644774.dkr.ecr.eu-west-1.amazonaws.com/springbootrest-repository:0.0.4
+    ports:
+      - "80:80"
+    logging:
+      driver: awslogs
+      options:
+        awslogs-group: DockerRestCluster
+        awslogs-region: eu-west-1
+        awslogs-stream-prefix: web
+```
+
+_ecs-params.yml_
+
+```yml
+version: 1
+task_definition:
+  task_execution_role: ecsTaskExecutionRole
+  ecs_network_mode: awsvpc
+  task_size:
+    mem_limit: 0.5GB
+    cpu_limit: 256
+run_params:
+  network_configuration:
+    awsvpc_configuration:
+      subnets:
+        - subnet-087619d18ceb89d6e
+        - subnet-0fd955500630c4dc5
+      security_groups:
+        - sg-07fccdd7c2999a4b8
+      assign_public_ip: ENABLED
+```
