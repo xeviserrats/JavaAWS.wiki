@@ -51,7 +51,7 @@ aws ecr create-repository --repository-name springbootrest-repository
 
 ## Push the image to ECR
 ```Shell
-aws ecr get-login-password | docker login --username AWS --password-stdin  267737644774.dkr.ecr.eu-west-1.amazonaws.com
+aws ecr get-login-password | docker login --username AWS --password-stdin  account_number.dkr.ecr.eu-west-1.amazonaws.com
 docker tag 85b760510d25 account_number.dkr.ecr.eu-west-1.amazonaws.com/springbootrest-repository:0.0.4 
 docker push account_number.dkr.ecr.eu-west-1.amazonaws.com/springbootrest-repository
 ```
@@ -88,7 +88,7 @@ _docker-compose.yml_
 version: '3'
 services:
   web:
-    image: 267737644774.dkr.ecr.eu-west-1.amazonaws.com/springbootrest-repository:0.0.4
+    image: account_number.dkr.ecr.eu-west-1.amazonaws.com/springbootrest-repository:0.0.4
     ports:
       - "80:80"
     logging:
