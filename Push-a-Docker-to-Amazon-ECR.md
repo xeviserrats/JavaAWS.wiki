@@ -8,11 +8,10 @@ The WAR file has been uploaded to a Amazon S3 bucket.  The Dockerfile gets the W
 
 Dockerfile:
 
-```Docker
+```Dockerfile
 FROM amazoncorretto:11
 RUN  curl https://s3-eu-west-1.amazonaws.com/com.testaws.public/SprintBootRest/SpringBootRest-0.0.2-SNAPSHOT.war -o SpringBootRest-0.0.2-SNAPSHOT.war:0.0.2
 CMD ["java","-jar","SpringBootRest-0.0.2-SNAPSHOT.war","--server.port=80"]
-```
 ```
 docker build -t springbootrest .
 ```
@@ -45,4 +44,10 @@ aws ecr create-repository --repository-name springbootrest-repository
         }
     }
 }
+```
+
+## Push the image to ECR
+```Shell
+docker tag 85b760510d25 account_number.dkr.ecr.eu-west-1.amazonaws.com/springbootrest-repository 
+docker push account_number.dkr.ecr.eu-west-1.amazonaws.com/springbootrest-repository
 ```
