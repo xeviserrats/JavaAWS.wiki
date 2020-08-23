@@ -1,5 +1,27 @@
 Amazon ECR is a fully-managed Docker container registry. It is the so-called “AMAZON DOCKER HUB” of your containers!
 
+** Docker Image **
+
+We will pack a SpringRest Application in a Docker image. This repository has an [example application](https://github.com/xeviserrats/Java/tree/master/SpringBootRest) with a REST service. 
+
+The WAR file has been uploaded to a Amazon S3 bucket.  The Dockerfile gets the WAR and executes it with a JDK. 
+
+Dockerfile:
+
+```Docker
+FROM amazoncorretto:11
+RUN  curl https://s3-eu-west-1.amazonaws.com/com.testaws.public/SprintBootRest/SpringBootRest-0.0.2-SNAPSHOT.war -o SpringBootRest-0.0.2-SNAPSHOT.war:0.0.2
+CMD ["java","-jar","SpringBootRest-0.0.2-SNAPSHOT.war","--server.port=80"]
+```
+```
+docker build -t springbootrest .
+```
+We can check if the image has been created:
+```
+[ec2-user@ip-10-0-0-218 SpringBootRest]#   docker images | grep springbootrest
+springbootrest                                                  latest              85b760510d25        4 minutes ago       470MB
+```
+
 **Create a ECR repository**
 
 ```Shell
