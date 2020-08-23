@@ -1,4 +1,10 @@
-[Amazon ECS](https://aws.amazon.com/ecs/) is a container orchestration service. Is can be used with [Amazon ECR](https://aws.amazon.com/ecr/), a fully-managed Docker container registry. It is like the  “AMAZON DOCKER HUB” of containers.
+[Amazon ECS](https://aws.amazon.com/ecs/) is a container orchestration service. It can be used with [Amazon ECR](https://aws.amazon.com/ecr/), a fully-managed Docker container registry . 
+
+ECS and ECR will be used to deploy and example SpringBoot Application. 
+
+The docker will be placed in a public subnet. The AWS resources have been created with a [sample application](https://github.com/xeviserrats/JavaAWS) using JAVA SDK API v2.  
+
+[AWS architecture diagram](https://app.cloudcraft.co/view/f7e83475-90fd-4cab-93fc-fbd13eabe476?key=wRRa4fpSbwdX-jzWMMzxFw&interactive=true&embed=true)
 
 # Docker Image
 
