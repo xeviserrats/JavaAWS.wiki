@@ -1,4 +1,4 @@
-Amazon ECR is a fully-managed Docker container registry. It is the so-called “AMAZON DOCKER HUB” of your containers!
+Amazon ECR is a fully-managed Docker container registry. It is like the  “AMAZON DOCKER HUB” of containers.
 
 # Docker Image
 
@@ -119,3 +119,33 @@ run_params:
         - sg-07fccdd7c2999a4b8
       assign_public_ip: ENABLED
 ```
+
+Start the service (compose service up):
+
+```Shell
+ecs-cli compose --project-name SpringBootRest service up --create-log-groups --cluster-config DockerRestConfig --ecs-profile SpringBootProfile
+```
+
+The output indicates the ECS service is created and started:
+
+```
+INFO[0000] Using ECS task definition                     TaskDefinition="SpringBootRest:2"
+WARN[0000] Failed to create log group DockerRestCluster in eu-west-1: The specified log group already exists
+INFO[0010] (service SpringBootRest) has started 1 tasks: (task 9dff27c7-b563-49f8-9000-c519245721b4).  timestamp="2020-08-23 09:25:39 +0000 UTC"
+INFO[0040] Service status                                desiredCount=1 runningCount=1 serviceName=SpringBootRest
+INFO[0040] ECS Service has reached a stable state        desiredCount=1 runningCount=1 serviceName=SpringBootRest
+INFO[0040] Created an ECS service                        service=SpringBootRest taskDefinition="SpringBootRest:2"
+```
+`
+The container is executing and listening requests at _3.249.108.78:80->80_
+```
+[ec2-user@ip-10-0-0-218 DockerRest]# ecs-cli compose --project-name SpringBootRest service ps --cluster-config DockerRestConfig --ecs-profile SpringBootProfile
+Name                                      State    Ports                    TaskDefinition    Health
+9dff27c7-b563-49f8-9000-c519245721b4/web  RUNNING  3.249.108.78:80->80/tcp  SpringBootRest:2  UNKNOWN
+```
+
+URL Rest Service: [http://54.229.138.251/Example/lastDigitOfPI](http://54.229.138.251/Example/lastDigitOfPI)
+
+![Sample Call](https://raw.githubusercontent.com/xeviserrats/JavaAWS/AWS_Docker_ECS/src/main/docs/Doc_AWS_000000055.png)
+
+
