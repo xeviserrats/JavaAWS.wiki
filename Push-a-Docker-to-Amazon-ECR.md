@@ -1,6 +1,6 @@
 Amazon ECR is a fully-managed Docker container registry. It is the so-called “AMAZON DOCKER HUB” of your containers!
 
-** Docker Image **
+# Docker Image
 
 We will pack a SpringRest Application in a Docker image. This repository has an [example application](https://github.com/xeviserrats/Java/tree/master/SpringBootRest) with a REST service. 
 
@@ -22,7 +22,7 @@ We can check if the image has been created:
 springbootrest                                                  latest              85b760510d25        4 minutes ago       470MB
 ```
 
-**Create a ECR repository**
+# Create a ECR repository
 
 ```Shell
 aws ecr create-repository --repository-name springbootrest-repository
