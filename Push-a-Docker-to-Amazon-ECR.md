@@ -54,3 +54,8 @@ aws ecr create-repository --repository-name springbootrest-repository
 docker tag 85b760510d25 account_number.dkr.ecr.eu-west-1.amazonaws.com/springbootrest-repository:0.0.4 
 docker push account_number.dkr.ecr.eu-west-1.amazonaws.com/springbootrest-repository
 ```
+
+The Docker image is in the ECR repository:
+
+![ECR Repository](https://raw.githubusercontent.com/xeviserrats/JavaAWS/AWS_Docker_ECS/src/main/docs/Doc_AWS_000000054.png)
+
