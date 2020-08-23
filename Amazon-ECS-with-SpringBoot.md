@@ -144,7 +144,7 @@ INFO[0040] Service status                                desiredCount=1 runningC
 INFO[0040] ECS Service has reached a stable state        desiredCount=1 runningCount=1 serviceName=SpringBootRest
 INFO[0040] Created an ECS service                        service=SpringBootRest taskDefinition="SpringBootRest:2"
 ```
-`
+
 The container is listening for requests at _54.229.138.251:80->80_
 
 ```
@@ -152,6 +152,11 @@ The container is listening for requests at _54.229.138.251:80->80_
 Name                                      State    Ports                    TaskDefinition    Health
 9dff27c7-b563-49f8-9000-c519245721b4/web  RUNNING  54.229.138.251:80->80/tcp  SpringBootRest:2  UNKNOWN
 ```
+
+The AWS Consule has the information about the ECS Task.
+
+![](https://raw.githubusercontent.com/xeviserrats/JavaAWS/AWS_Docker_ECS/src/main/docs/Doc_AWS_000000004.png)
+
 
 URL Rest Service: [http://54.229.138.251/Example/lastDigitOfPI](http://54.229.138.251/Example/lastDigitOfPI)
 
