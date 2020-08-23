@@ -153,7 +153,7 @@ Name                                      State    Ports                    Task
 9dff27c7-b563-49f8-9000-c519245721b4/web  RUNNING  54.229.138.251:80->80/tcp  SpringBootRest:2  UNKNOWN
 ```
 
-The AWS Consule has the information about the ECS Task.
+The AWS Console has the information about the ECS Task.
 
 ![](https://raw.githubusercontent.com/xeviserrats/JavaAWS/AWS_Docker_ECS/src/main/docs/Doc_AWS_000000004.png)
 
