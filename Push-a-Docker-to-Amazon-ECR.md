@@ -4,13 +4,13 @@ To create a ECR repository:
 
 **aws ecr create-repository --repository-name springbootrest-repository**
 
-`
+```json
 {
     "repository": {
-        "repositoryArn": "arn:aws:ecr:eu-west-1:267737644774:repository/springbootrest-repository",
-        "registryId": "267737644774",
+        "repositoryArn": "arn:aws:ecr:eu-west-1:account_number:repository/springbootrest-repository",
+        "registryId": "account_number",
         "repositoryName": "springbootrest-repository",
-        "repositoryUri": "267737644774.dkr.ecr.eu-west-1.amazonaws.com/springbootrest-repository",
+        "repositoryUri": "account_number.dkr.ecr.eu-west-1.amazonaws.com/springbootrest-repository",
         "createdAt": "2020-08-22T17:58:37+02:00",
         "imageTagMutability": "MUTABLE",
         "imageScanningConfiguration": {
@@ -21,4 +21,4 @@ To create a ECR repository:
         }
     }
 }
-`
+`''
