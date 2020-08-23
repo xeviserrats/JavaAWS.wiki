@@ -60,3 +60,23 @@ The Docker image is in the ECR repository:
 
 ![ECR Repository](https://raw.githubusercontent.com/xeviserrats/JavaAWS/AWS_Docker_ECS/src/main/docs/Doc_AWS_000000054.png)
 
+# Configure ECS Cluster
+
+This example use the subnets created using this [https://github.com/xeviserrats/JavaAWS](sample application). The subnet identifiers only exists in this AWS account. 
+
+
+```
+ecs-cli configure --cluster DockerRestCluster --default-launch-type FARGATE --region eu-west-1 --config-name   DockerRestConfig
+ecs-cli up --cluster-config DockerRestConfig --subnets subnet-087619d18ceb89d6e,subnet-0fd955500630c4dc5 --vpc vpc-07c94d1e9db640ef6 --region eu-west-1
+```
+
+A security group for the requests to port 80 is needed.
+
+```
+aws ec2 create-security-group --group-name DockerComposeSG --description "SecurityGroupDockerRequests" --vpc vpc-07c94d1e9db640ef6
+{
+    "GroupId": "sg-07fccdd7c2999a4b8"
+}
+aws ec2 authorize-security-group-ingress --group-id sg-07fccdd7c2999a4b8 --protocol tcp --port 80 --cidr 0.0.0.0/0 --region eu-west-1
+```
+
