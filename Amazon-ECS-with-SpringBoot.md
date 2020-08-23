@@ -70,7 +70,7 @@ The Docker image is in the ECR repository:
 
 # Configure ECS Cluster
 
-This example use the subnets created using this [https://github.com/xeviserrats/JavaAWS](sample application). The subnet identifiers only exists in this AWS account. 
+This example use the subnets created using this [sample application](https://github.com/xeviserrats/JavaAWS). These subnet identifiers only exists in this AWS account. 
 
 
 ```
@@ -78,7 +78,7 @@ ecs-cli configure --cluster DockerRestCluster --default-launch-type FARGATE --re
 ecs-cli up --cluster-config DockerRestConfig --subnets subnet-087619d18ceb89d6e,subnet-0fd955500630c4dc5 --vpc vpc-07c94d1e9db640ef6 --region eu-west-1
 ```
 
-A security group for the requests to port 80 is needed.
+A new security group:
 
 ```
 aws ec2 create-security-group --group-name DockerComposeSG --description "SecurityGroupDockerRequests" --vpc vpc-07c94d1e9db640ef6
@@ -88,7 +88,7 @@ aws ec2 create-security-group --group-name DockerComposeSG --description "Securi
 aws ec2 authorize-security-group-ingress --group-id sg-07fccdd7c2999a4b8 --protocol tcp --port 80 --cidr 0.0.0.0/0 --region eu-west-1
 ```
 
-To use Docker Compose, two files are needed:
+**Docker Compose files:**
 
 _docker-compose.yml_
 
@@ -128,13 +128,13 @@ run_params:
       assign_public_ip: ENABLED
 ```
 
-Start the service (compose service up):
+Start the service (_compose service up_):
 
 ```Shell
 ecs-cli compose --project-name SpringBootRest service up --create-log-groups --cluster-config DockerRestConfig --ecs-profile SpringBootProfile
 ```
 
-The output indicates the ECS service is created and started:
+The ECS service is created:
 
 ```
 INFO[0000] Using ECS task definition                     TaskDefinition="SpringBootRest:2"
@@ -145,15 +145,16 @@ INFO[0040] ECS Service has reached a stable state        desiredCount=1 runningC
 INFO[0040] Created an ECS service                        service=SpringBootRest taskDefinition="SpringBootRest:2"
 ```
 `
-The container is executing and listening requests at _3.249.108.78:80->80_
+The container is listening for requests at _54.229.138.251:80->80_
+
 ```
 [ec2-user@ip-10-0-0-218 DockerRest]# ecs-cli compose --project-name SpringBootRest service ps --cluster-config DockerRestConfig --ecs-profile SpringBootProfile
 Name                                      State    Ports                    TaskDefinition    Health
-9dff27c7-b563-49f8-9000-c519245721b4/web  RUNNING  3.249.108.78:80->80/tcp  SpringBootRest:2  UNKNOWN
+9dff27c7-b563-49f8-9000-c519245721b4/web  RUNNING  54.229.138.251:80->80/tcp  SpringBootRest:2  UNKNOWN
 ```
 
 URL Rest Service: [http://54.229.138.251/Example/lastDigitOfPI](http://54.229.138.251/Example/lastDigitOfPI)
 
 ![Sample Call](https://raw.githubusercontent.com/xeviserrats/JavaAWS/AWS_Docker_ECS/src/main/docs/Doc_AWS_000000055.png)
 
-It works. Seven is tyhe past digit of PI ;·)
+It works. Seven is the past digit of PI ;·)
