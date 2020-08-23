@@ -10,7 +10,7 @@ The docker will be placed in a public subnet. The [AWS resources](https://app.cl
 
 We will pack a SpringRest Application in a Docker image. This repository has an [example application](https://github.com/xeviserrats/Java/tree/master/SpringBootRest) with a REST service. 
 
-The WAR file has been uploaded to a Amazon S3 bucket.  The Dockerfile gets the WAR and executes it with a JDK. 
+The WAR file has been uploaded to a Amazon S3 bucket.  The Dockerfile dowloads the WAR. In the last command, the WAR is started. 
 
 Dockerfile:
 
