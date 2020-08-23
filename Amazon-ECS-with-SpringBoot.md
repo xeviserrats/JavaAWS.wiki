@@ -24,7 +24,7 @@ Create the Docker image:
 
 ```sh
 docker build -t springbootrest .
-'''
+```
 
 We can check if the image has been created:
 ```sh
