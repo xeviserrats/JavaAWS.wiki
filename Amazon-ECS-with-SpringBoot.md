@@ -1,4 +1,4 @@
-Amazon ECR is a fully-managed Docker container registry. It is like the  “AMAZON DOCKER HUB” of containers.
+[Amazon ECS](https://aws.amazon.com/ecs/) is a container orchestration service. Is can be used with [Amazon ECR](https://aws.amazon.com/ecr/), a fully-managed Docker container registry. It is like the  “AMAZON DOCKER HUB” of containers.
 
 # Docker Image
 
