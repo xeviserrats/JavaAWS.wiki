@@ -2,7 +2,7 @@ Amazon ECR is a fully-managed Docker container registry. It is the so-called “
 
 **Create a ECR repository**
 
-```bash
+```Shell
 aws ecr create-repository --repository-name springbootrest-repository
 ```
 
