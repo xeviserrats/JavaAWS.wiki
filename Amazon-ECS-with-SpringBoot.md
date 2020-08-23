@@ -2,7 +2,7 @@
 
 ECS and ECR will be used to deploy and example SpringBoot Application. 
 
-The docker will be placed in a public subnet. The [AWS resources](https://app.cloudcraft.co/view/f7e83475-90fd-4cab-93fc-fbd13eabe476?key=wRRa4fpSbwdX-jzWMMzxFw&interactive=true&embed=true) have been created with a [sample application](https://github.com/xeviserrats/JavaAWS) using JAVA SDK API v2.  
+The docker resources are placed in a public subnet. The [AWS resources](https://app.cloudcraft.co/view/f7e83475-90fd-4cab-93fc-fbd13eabe476?key=wRRa4fpSbwdX-jzWMMzxFw&interactive=true&embed=true) have been created with a [sample application](https://github.com/xeviserrats/JavaAWS) using JAVA SDK API v2.  
 
 ![](https://raw.githubusercontent.com/xeviserrats/JavaAWS/AWS_Docker_ECS/src/main/docs/Doc_AWS_000000056.png)
 
