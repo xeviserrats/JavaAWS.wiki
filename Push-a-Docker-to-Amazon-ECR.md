@@ -148,4 +148,4 @@ URL Rest Service: [http://54.229.138.251/Example/lastDigitOfPI](http://54.229.13
 
 ![Sample Call](https://raw.githubusercontent.com/xeviserrats/JavaAWS/AWS_Docker_ECS/src/main/docs/Doc_AWS_000000055.png)
 
-
+The REST service has calculated the last digit of PI ;·)
