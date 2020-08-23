@@ -21,4 +21,4 @@ To create a ECR repository:
         }
     }
 }
-`''
+```
